@@ -25,3 +25,6 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR/'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.app.github.dev']
+
+CSRF_TRUSTED_ORIGINS = ['https://*.app.github.dev']
