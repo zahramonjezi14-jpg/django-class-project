@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حذف محصول | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="{% static 'js/main.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+      <div class="container nav-wrap">
+        <a class="brand" href=""
+          ><span class="brand-mark">☾</span
+          ><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="نمایش منو"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" class="nav">
+          <a class="" href="">خانه</a>
+          <a class="" href="">درباره ما</a>
+          <a class="" href="">تماس با ما</a>
+          <a class="active" href="">داشبورد محصولات</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="form-section">
+        <a class="back-link" href=""
+          >← بازگشت به داشبورد</a
+        >
+        <div class="panel form-panel delete-panel">
+          <span class="delete-symbol">!</span>
+          <h1>حذف محصول</h1>
+          <p>
+            آیا از حذف محصول <strong>«{{ product.name }}»</strong> مطمئن هستی؟
+          </p>
+          <p>
+            با تأیید، این محصول از پایگاه داده حذف می‌شود و در فروشگاه نمایش
+            داده نخواهد شد.
+          </p>
+          <form method="post">
+            {% csrf_token %}
+            <div class="actions form-actions">
+              <button class="btn danger" type="submit">بله، حذف شود</button
+              ><a class="btn secondary" href="">انصراف</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <b>LUNA SHOP ☾</b>
+          <p>درخشش کوچک، حس بزرگ.</p>
+        </div>
+        <div>
+          <a href="">درباره ما</a> ·
+          <a href="">تماس با ما</a>
+          <p>پروژه آموزشی طراحی سایت با Django</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

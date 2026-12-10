@@ -1,0 +1,124 @@
+{% load static l10n %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>داشبورد محصولات | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="{% static 'js/main.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+      <div class="container nav-wrap">
+        <a class="brand" href=""
+          ><span class="brand-mark">☾</span
+          ><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="نمایش منو"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" class="nav">
+          <a class="" href="">خانه</a>
+          <a class="" href="">درباره ما</a>
+          <a class="" href="">تماس با ما</a>
+          <a class="active" href="">داشبورد محصولات</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="section dashboard-heading">
+        <div>
+          <span class="eyebrow">PRODUCT MANAGEMENT</span>
+          <h1>داشبورد محصولات</h1>
+          <p>محصولات فروشگاه را مشاهده و مدیریت کن.</p>
+        </div>
+        <a class="btn primary" href="">＋ افزودن محصول</a>
+      </section>
+      {% for message in messages %}
+      <div class="notice" role="status">{{ message }}</div>
+      {% endfor %}
+      <div class="dashboard-stats panel">
+        <span>تعداد محصولات ثبت‌شده</span><strong>{{ products|length }}</strong>
+      </div>
+      <section class="panel table-panel section">
+        <div class="section-heading">
+          <div>
+            <h2>فهرست محصولات</h2>
+            <p>ویرایش و حذف هر محصول از همین جدول.</p>
+          </div>
+        </div>
+        <div class="searchbar">
+          <label for="search">جستجو در جدول</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="نام یا دسته‌بندی..."
+            data-search=".product-row"
+          />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>نام محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت (تومان)</th>
+                <th>تعداد</th>
+                <th>توصیف</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr class="product-row" data-item>
+                <td>{{ product.id }}</td>
+                <td><strong>{{ product.name }}</strong></td>
+                <td><span class="pill">{{ product.category }}</span></td>
+                <td data-number>{{ product.price|unlocalize }}</td>
+                <td>{{ product.quantity }}</td>
+                <td class="description-cell">{{ product.description }}</td>
+                <td>
+                  <div class="actions">
+                    <a class="btn small secondary" href="">ویرایش</a
+                    ><a
+                      class="btn small danger-light"
+                      href=""
+                      >حذف</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="empty">هنوز محصولی ثبت نشده است.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="empty" id="no-results" hidden>نتیجه‌ای پیدا نشد.</p>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <b>LUNA SHOP ☾</b>
+          <p>درخشش کوچک، حس بزرگ.</p>
+        </div>
+        <div>
+          <a href="">درباره ما</a> · <a href="">تماس با ما</a>
+          <p>پروژه آموزشی طراحی سایت با Django</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

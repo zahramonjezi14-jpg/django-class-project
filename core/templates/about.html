@@ -1,0 +1,95 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>درباره ما | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="{% static 'js/main.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+      <div class="container nav-wrap">
+        <a class="brand" href=""
+          ><span class="brand-mark">☾</span
+          ><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="نمایش منو"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" class="nav">
+          <a class="" href="">خانه</a>
+          <a class="active" href="">درباره ما</a>
+          <a class="" href="">تماس با ما</a>
+          <a class="" href="">داشبورد محصولات</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="inner-hero">
+        <span class="eyebrow">OUR STORY</span>
+        <h1>داستان لونا شاپ</h1>
+        <p>برای کسانی که به زیبایی در سادگی باور دارند.</p>
+      </section>
+      <section class="about-grid section">
+        <div class="panel story">
+          <span class="eyebrow">HELLO, LUNA</span>
+          <h2>درخشش از خودت شروع می‌شود.</h2>
+          <p>
+            لونا شاپ با ایده انتخاب اکسسوری‌های زیبا و ساده شکل گرفت. ما معتقدیم
+            یک جزئیات کوچک می‌تواند حال و هوای یک استایل را تغییر دهد.
+          </p>
+          <p>
+            این فروشگاه یک پروژه آموزشی برای یادگیری طراحی سایت و مدیریت محصولات
+            با جنگو است.
+          </p>
+          <a class="btn primary" href="">دیدن محصولات</a>
+        </div>
+        <div class="about-art">
+          <img
+            src="{% static 'images/hero.svg' %}"
+            alt="تصویرسازی زیورآلات لونا"
+          />
+        </div>
+      </section>
+      <section class="value-grid section">
+        <article class="panel">
+          <span class="symbol">✦</span>
+          <h3>سادگی</h3>
+          <p>طرح‌های مینیمال و جذاب.</p>
+        </article>
+        <article class="panel">
+          <span class="symbol">♡</span>
+          <h3>سلیقه</h3>
+          <p>انتخاب‌هایی برای سبک‌های متفاوت.</p>
+        </article>
+        <article class="panel">
+          <span class="symbol">☾</span>
+          <h3>هویت</h3>
+          <p>جزئیاتی که استایل تو را خاص می‌کنند.</p>
+        </article>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <b>LUNA SHOP ☾</b>
+          <p>درخشش کوچک، حس بزرگ.</p>
+        </div>
+        <div>
+          <a href="">درباره ما</a> ·
+          <a href="">تماس با ما</a>
+          <p>پروژه آموزشی طراحی سایت با Django</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

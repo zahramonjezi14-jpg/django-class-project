@@ -1,0 +1,55 @@
+{% load static l10n %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خانه | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href=""><span class="brand-mark">☾</span><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a>
+            <button type="button" class="menu-toggle" aria-label="نمایش منو" aria-expanded="false" aria-controls="main-nav">☰</button>
+            <nav id="main-nav" class="nav">
+                <a class="active" href="">خانه</a>
+                <a class="" href="">درباره ما</a>
+                <a class="" href="">تماس با ما</a>
+                <a class="" href="">داشبورد محصولات</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <div class="hero-copy"><span class="eyebrow">LUNA COLLECTION · 01</span><h1>زیبایی، در<br><em>جزئیات کوچک</em> است.</h1><p>اکسسوری‌های ظریف و دوست‌داشتنی برای لحظه‌هایی که می‌خواهی خودت باشی.</p><a class="btn primary" href="#products">مشاهده مجموعه ✦</a></div>
+            <div class="hero-art"><img src="{% static 'images/hero.svg' %}" alt="تصویرسازی مجموعه اکسسوری لونا"><span class="art-label">MADE TO SHINE</span></div>
+        </section>
+        <div class="perks"><span>✦ طراحی ظریف</span><span>♡ انتخاب‌های دوست‌داشتنی</span><span>☾ مناسب هر استایل</span></div>
+        <section id="products" class="section">
+            <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2>محصولات لونا</h2><p>اکسسوری دلخواهت را پیدا کن.</p></div><span class="count">{{ products|length }} محصول</span></div>
+            <div class="searchbar"><label for="search">جستجوی محصولات</label><input id="search" type="search" placeholder="نام یا دسته‌بندی محصول..." data-search=".product-card"></div>
+            <div class="product-grid">
+                {% for product in products %}
+                <article class="product-card" data-item>
+                    <div class="product-image">
+                        {% if product.category == 'گردنبند' %}<img src="{% static 'images/necklace.svg' %}" alt="تصویر نمونه گردنبند">
+                        {% elif product.category == 'گوشواره' %}<img src="{% static 'images/earrings.svg' %}" alt="تصویر نمونه گوشواره">
+                        {% elif product.category == 'انگشتر' %}<img src="{% static 'images/ring.svg' %}" alt="تصویر نمونه انگشتر">
+                        {% elif product.category == 'دستبند' %}<img src="{% static 'images/bracelet.svg' %}" alt="تصویر نمونه دستبند">
+                        {% elif product.category == 'اکسسوری مو' %}<img src="{% static 'images/clip.svg' %}" alt="تصویر نمونه اکسسوری مو">
+                        {% else %}<img src="{% static 'images/placeholder.svg' %}" alt="تصویر نمونه اکسسوری">{% endif %}
+                        <span class="tag">{{ product.category }}</span>
+                    </div>
+                    <div class="product-info"><h3>{{ product.name }}</h3><p>{{ product.description }}</p><div class="product-bottom"><strong><span data-number>{{ product.price|unlocalize }}</span> تومان</strong>{% if product.quantity > 0 %}<span class="stock">موجود</span>{% else %}<span class="stock out">ناموجود</span>{% endif %}</div></div>
+                </article>
+                {% empty %}<div class="empty">هنوز محصولی ثبت نشده است. <a href="">اولین محصول را اضافه کن.</a></div>{% endfor %}
+            </div>
+            <p class="empty" id="no-results" hidden>محصولی با این عبارت پیدا نشد.</p>
+        </section>
+    </main>
+    <footer class="footer"><div class="container footer-inner"><div><b>LUNA SHOP ☾</b><p>درخشش کوچک، حس بزرگ.</p></div><div><a href="">درباره ما</a> · <a href="">تماس با ما</a><p>پروژه آموزشی طراحی سایت با Django</p></div></div></footer>
+</body>
+</html>

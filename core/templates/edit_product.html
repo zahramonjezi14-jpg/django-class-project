@@ -1,0 +1,39 @@
+{% load static l10n %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش محصول | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+        <div class="container nav-wrap">
+            <a class="brand" href=""><span class="brand-mark">☾</span><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a>
+            <button type="button" class="menu-toggle" aria-label="نمایش منو" aria-expanded="false" aria-controls="main-nav">☰</button>
+            <nav id="main-nav" class="nav">
+                <a class="" href="">خانه</a>
+                <a class="" href="">درباره ما</a>
+                <a class="" href="">تماس با ما</a>
+                <a class="active" href="">داشبورد محصولات</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <section class="form-section"><a class="back-link" href="">← بازگشت به داشبورد</a><div class="panel form-panel"><span class="eyebrow">PRODUCT EDITOR</span><h1>ویرایش محصول</h1><p>اطلاعات محصول را تغییر بده.</p>
+            {% if errors %}<div class="notice error" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+            <form method="post">
+                {% csrf_token %}
+            <div class="field"><label for="name">نام محصول</label><input id="name" name="name" maxlength="100" required value="{{ product.name|default_if_none:'' }}" placeholder="مثلاً گردنبند قلب"></div>
+            <div class="field"><label for="category">دسته‌بندی</label><input id="category" name="category" maxlength="100" list="categories" required value="{{ product.category|default_if_none:'' }}" placeholder="مثلاً گردنبند"><datalist id="categories"><option value="گردنبند"><option value="گوشواره"><option value="انگشتر"><option value="دستبند"><option value="اکسسوری مو"></datalist></div>
+            <div class="field-pair"><div class="field"><label for="price">قیمت (تومان)</label><input id="price" name="price" type="number" min="0" step="1" required value="{{ product.price|default_if_none:''|unlocalize }}" placeholder="345000"></div><div class="field"><label for="quantity">تعداد</label><input id="quantity" name="quantity" type="number" min="0" step="1" required value="{{ product.quantity|default_if_none:''|unlocalize }}" placeholder="10"></div></div>
+            <div class="field"><label for="description">توصیف محصول</label><textarea id="description" name="description" rows="4" required placeholder="درباره محصول بنویس...">{{ product.description|default_if_none:'' }}</textarea></div>
+                <div class="actions form-actions"><button class="btn primary" type="submit">ذخیره تغییرات</button><a class="btn secondary" href="">انصراف</a></div>
+            </form></div></section>
+    </main>
+    <footer class="footer"><div class="container footer-inner"><div><b>LUNA SHOP ☾</b><p>درخشش کوچک، حس بزرگ.</p></div><div><a href="">درباره ما</a> · <a href="">تماس با ما</a><p>پروژه آموزشی طراحی سایت با Django</p></div></div></footer>
+</body>
+</html>

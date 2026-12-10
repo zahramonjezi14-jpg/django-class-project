@@ -1,0 +1,82 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تماس با ما | لونا شاپ</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="{% static 'js/main.js' %}" defer></script>
+  </head>
+  <body>
+    <div class="announcement">لونا شاپ · زیبایی در جزئیات کوچک</div>
+    <header class="header">
+      <div class="container nav-wrap">
+        <a class="brand" href=""
+          ><span class="brand-mark">☾</span
+          ><span><b>LUNA SHOP</b><small>لونا شاپ</small></span></a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="نمایش منو"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          ☰
+        </button>
+        <nav id="main-nav" class="nav">
+          <a class="" href="">خانه</a>
+          <a class="" href="">درباره ما</a>
+          <a class="active" href="">تماس با ما</a>
+          <a class="" href="">داشبورد محصولات</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="inner-hero">
+        <span class="eyebrow">SAY HELLO</span>
+        <h1>با لونا در ارتباط باش</h1>
+        <p>برای پرسش درباره محصولات، از راه‌های ارتباطی فروشگاه استفاده کن.</p>
+      </section>
+      <section class="value-grid section">
+        <article class="panel">
+          <span class="symbol">✉</span>
+          <h3>ایمیل</h3>
+          <p dir="ltr">hello@example.com</p>
+        </article>
+        <article class="panel">
+          <span class="symbol">☎</span>
+          <h3>تلفن</h3>
+          <p>شماره تماس فروشگاه را اینجا قرار دهید.</p>
+        </article>
+        <article class="panel">
+          <span class="symbol">◷</span>
+          <h3>ساعت پاسخگویی</h3>
+          <p>شنبه تا پنجشنبه، ۹ تا ۱۸ (نمونه)</p>
+        </article>
+      </section>
+      <section class="panel section story">
+        <h2>منتظر شنیدن صدای شما هستیم.</h2>
+        <p>
+          اطلاعات تماس این صفحه نمونه است و باید پیش از استفاده واقعی با اطلاعات
+          فروشگاه جایگزین شود.
+        </p>
+        <a class="btn secondary" href="">بازگشت به خانه</a>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <b>LUNA SHOP ☾</b>
+          <p>درخشش کوچک، حس بزرگ.</p>
+        </div>
+        <div>
+          <a href="">درباره ما</a> ·
+          <a href="">تماس با ما</a>
+          <p>پروژه آموزشی طراحی سایت با Django</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
